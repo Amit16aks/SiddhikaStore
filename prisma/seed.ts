@@ -13,6 +13,16 @@ import {
 } from "../src/lib/seed-data";
 
 async function main() {
+  console.log("🪔 Checking Siddhika Store database...");
+
+  const existingCategories = await prisma.category.count();
+  const existingUsers = await prisma.user.count();
+
+  if (existingCategories > 0 && existingUsers > 0) {
+    console.log("✅ Database already seeded. Skipping initial seed.");
+    return;
+  }
+
   console.log("🪔 Seeding Siddhika Store database...");
 
   // 1. Admin & Demo Customer Users
